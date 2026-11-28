@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Deteksi Bahasa Isyarat BISINDO</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div>
+            <h1>Deteksi Bahasa Isyarat</h1>
+            <p>INDONESIA SIGN LANGUAGE DETECTION</p>
+        </div>
+
+        <div class="status">
+            <span id="statusDot"></span>
+            <span id="statusText">Menghubungkan kamera...</span>
+        </div>
+    </header>
+
+
+    <!-- KONTEN UTAMA -->
+    <main class="container">
+
+        <!-- BAGIAN KAMERA -->
+        <section class="camera-section">
+
+            <div class="camera-box">
+                <img
+                    src="{{ url_for('video') }}"
+                    class="video"
+                    id="cameraFeed"
+                    alt="Kamera Deteksi BISINDO"
+                >
+            </div>
+
+            <div class="camera-info">
+                <span>Deteksi Gerakan Tangan Secara Real-Time</span>
+            </div>
+
+        </section>
+
+
+        <!-- PANEL KANAN -->
+        <section class="panel">
+
+            <!-- HASIL DETEKSI -->
+            <div class="card result-card">
+
+                <h3>DETEKSI</h3>
+
+                <h1 id="result">-</h1>
+
+                <p>
+                    Confidence:
+                    <span id="confidence">0%</span>
+                </p>
+
+                <div class="progress">
+                    <div id="bar"></div>
+                </div>
+
+            </div>
+
+
+            <!-- RIWAYAT HASIL -->
+            <div class="card history-card">
+
+                <h3>RIWAYAT HASIL DETEKSI</h3>
+
+                <div id="historyText" class="history-text">
+                    Belum ada hasil deteksi
+                </div>
+
+                <div class="history-buttons">
+
+                    <button id="clearBtn" class="btn clear">
+                        Clear
+                    </button>
+
+                    <button id="deleteBtn" class="btn delete">
+                        Hapus
+                    </button>
+
+                    <button id="spaceBtn" class="btn space">
+                        Spasi
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
